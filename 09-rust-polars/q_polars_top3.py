@@ -1,0 +1,6 @@
+top3 = (plays.group_by("song_id").agg(pl.len().alias("plays"))
+             .join(songs, on="song_id")
+             .filter(pl.col("plays").rank("ordinal", descending=True).over("genre") <= 3)
+             .select("genre", "song_id", "artist_id", "plays")
+             .sort(["genre", "plays"], descending=[False, True]))
+print(top3)
